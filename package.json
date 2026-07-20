@@ -1,0 +1,12 @@
+{
+  "name": "orchestrator-llm",
+  "version": "0.1.0",
+  "description": "Local-first LLM router + cost-aware cascade. Classifies a task's Big O difficulty and routes to the cheapest capable model, verifying and escalating on failure. Privacy is a hard constraint.",
+  "type": "module",
+  "main": "src/orchestrator.js",
+  "scripts": {
+    "test": "node --test",
+    "serve": "node src/server.js"
+  },
+  "license": "MIT"
+}

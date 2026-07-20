@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" agent="OrchestratorLLM" version="24.0.0">
+  <diagram id="orchestrator-arch" name="OrchestratorLLM Architecture">
+    <mxGraphModel dx="1050" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="OrchestratorLLM — Local-first LLM router &amp; cost-aware cascade" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#26332E;" vertex="1" parent="1">
+          <mxGeometry x="230" y="18" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="clients" value="OpenAI-compatible clients — DevTracker · IDE agents · CLI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;fontSize=12;verticalAlign=middle;arcSize=8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="62" width="360" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="facade" value="Facade — OpenAI-compatible API&#10;POST /v1/chat/completions (one drop-in provider)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;fontSize=13;fontStyle=1;verticalAlign=middle;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="134" width="400" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="registry" value="Provider Registry&#10;&#10;enabled + capability tags:&#10;location · tier · sensitivityOK&#10;followsFormat · cost/1k" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;fontSize=12;verticalAlign=middle;align=left;spacingLeft=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="730" y="210" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="core" value="Orchestrator core" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontColor=#042C53;fontSize=14;fontStyle=1;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="210" width="650" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="classifier" value="Task Classifier&#10;heuristic-first + local LLM for ambiguous&#10;→ Big O class · est tokens · sensitivity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;fontSize=12;fontStyle=1;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="90" y="250" width="300" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="router" value="Router&#10;pick cheapest ENABLED provider&#10;with tier ≥ task class" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;fontSize=12;fontStyle=1;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="90" y="348" width="300" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cascade" value="Cost-aware Cascade Executor&#10;&#10;run cheapest → Verifier gate (schema / quality)&#10;→ pass: return · fail: escalate one tier" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAEEDA;strokeColor=#854F0B;fontColor=#412402;fontSize=12;fontStyle=1;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="250" width="270" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="privacy" value="Privacy Guard — HARD constraint&#10;sensitive task ⇒ local pool only / prompt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;fontSize=12;fontStyle=1;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="382" width="270" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="local" value="Local — qwen2.5-coder:3b&#10;orchestrator · classifier · verifier&#10;free · on-device · private" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontColor=#173404;fontSize=12;fontStyle=1;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="90" y="560" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="groq" value="Groq — Llama-3.3-70B&#10;hosted · fast · O(n)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;fontSize=12;fontStyle=1;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="370" y="560" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gemini" value="Gemini Flash&#10;hosted · strong · O(n²)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;fontSize=12;fontStyle=1;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="650" y="560" width="240" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="telemetry" value="Routing telemetry &amp; cost log — which model, why (Big O class), tokens, cost · observable + overridable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;fontSize=11;verticalAlign=middle;arcSize=8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="90" y="678" width="800" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_clients_facade" value="" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.5;" edge="1" parent="1" source="clients" target="facade"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_facade_classifier" value="request" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.5;fontSize=11;fontColor=#5F5E5A;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="facade" target="classifier"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_classifier_router" value="" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.5;" edge="1" parent="1" source="classifier" target="router"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_router_cascade" value="dispatch" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.5;fontSize=11;fontColor=#5F5E5A;labelBackgroundColor=#E6F1FB;" edge="1" parent="1" source="router" target="cascade"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_registry_router" value="capabilities" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.2;dashed=1;fontSize=11;fontColor=#5F5E5A;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="registry" target="router"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_cascade_privacy" value="" style="endArrow=classic;html=1;strokeColor=#993C1D;strokeWidth=1.5;" edge="1" parent="1" source="cascade" target="privacy"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_cascade_local" value="cheap first" style="endArrow=classic;html=1;strokeColor=#3B6D11;strokeWidth=1.5;fontSize=11;fontColor=#3B6D11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cascade" target="local"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_privacy_groq" value="escalate (if allowed)" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.5;fontSize=11;fontColor=#5F5E5A;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="privacy" target="groq"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_privacy_gemini" value="escalate (if allowed)" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.5;fontSize=11;fontColor=#5F5E5A;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="privacy" target="gemini"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_cascade_tel" value="log" style="endArrow=classic;html=1;strokeColor=#5F5E5A;strokeWidth=1.2;dashed=1;fontSize=11;fontColor=#5F5E5A;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cascade" target="telemetry"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="legend" value="Blue = orchestrator boundary   Teal = classify/route   Amber = cascade+verify   Coral = privacy guard   Green = local/free   Gray = hosted / storage" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5C6B60;" vertex="1" parent="1">
+          <mxGeometry x="60" y="730" width="850" height="30" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
